@@ -7,7 +7,6 @@ import java.io.PrintWriter;
 import java.net.Socket;
 import java.net.UnknownHostException;
 
-import roboco.RobocoRequest.Target;
 import roboco.RobocoResponse.ResponseStatus;
 import roboco.exception.RobocoClientException;
 import roboco.exception.RobocoSocketException;
@@ -39,7 +38,7 @@ public class RobocoClient {
             this.out = new PrintWriter(clientSocket.getOutputStream(), true);
             this.in = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
 
-            this.sendRawCommand(new RobocoRequest(Target.SYSTEM, "SETUSERNAME", this.username));
+            this.sendRawCommand(new RobocoRequest("SYSTEM_SETUSERNAME", this.username));
 
         } catch (UnknownHostException e) {
             throw new RobocoSocketException("unknown host", e);
@@ -67,27 +66,34 @@ public class RobocoClient {
 
     } 
 
-    public RobocoResponse roboMove(){
+    public RobocoResponse robotMove(){
         return this.sendRawCommand(
-            new RobocoRequest(Target.ROBO, "MOVE")
+            new RobocoRequest("ROBOT_MOVE")
         );
     }
 
-    public RobocoResponse roboTurnLeft(){
+    public RobocoResponse robotTurnLeft(){
         return this.sendRawCommand(
-            new RobocoRequest(Target.ROBO, "TURN_LEFT")
+            new RobocoRequest("ROBOT_TURN_LEFT")
         );
     }
 
-    public RobocoResponse roboTurnRight(){
+    public RobocoResponse robotTurnRight(){
         return this.sendRawCommand(
-            new RobocoRequest(Target.ROBO, "TURN_RIGHT")
+            new RobocoRequest("ROBOT_TURN_RIGHT")
         );
+    }
+
+    public boolean robotScan(Direction direction){
+        RobocoResponse response = this.sendRawCommand(
+            new RobocoRequest("ROBOT_SCAN", direction.name())
+        );
+        return response.getMessage().equals("EMPTY");
     }
 
     public void disconnect(){
 		this.sendRawCommand(
-			new RobocoRequest(Target.SYSTEM, "DISCONNECT")
+			new RobocoRequest("SYSTEM_DISCONNECT")
 		);
 		try {
             this.clientSocket.close();
@@ -98,11 +104,11 @@ public class RobocoClient {
 
 	public boolean isFinish(){
 		RobocoResponse response = this.sendRawCommand(
-			new RobocoRequest(Target.SYSTEM, "IS_FINISH")
+			new RobocoRequest("SYSTEM_IS_FINISH")
 		);
         
 		return response.getStatus() == ResponseStatus.SUCCESS 
-				&& response.getCode().equals("LEVEL.FINISHED");
+				&& response.getCode().equals("LEVEL_FINISHED");
 	}
 
 }

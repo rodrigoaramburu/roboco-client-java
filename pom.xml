@@ -4,9 +4,9 @@
   xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <groupId>rodrigoaramburu</groupId>
+  <groupId>roboco</groupId>
   <artifactId>roboco-client</artifactId>
-  <version>0.1.0</version>
+  <version>0.2.0</version>
 
   <name>roboco-client</name>
     <url>http://www.example.com</url>
@@ -21,15 +21,15 @@
     <repository>
       <id>github</id>
       <name>GitHub rodrigoaramburu Apache Maven Packages</name>
-      <url>https://maven.pkg.github.com/rodrigoaramburu/roboco-client</url>
+      <url>https://maven.pkg.github.com/rodrigoaramburu/roboco-client-java</url>
     </repository>
   </distributionManagement>
 
   <dependencies>
-      <dependency>
-        <groupId>tools.jackson.core</groupId>
-        <artifactId>jackson-databind</artifactId>
-        <version>3.0.3</version>
+    <dependency>
+      <groupId>tools.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+      <version>3.0.3</version>
     </dependency>
   </dependencies>
 

@@ -2,30 +2,16 @@ package roboco;
 
 public class RobocoRequest {
 
-    private Target target;
     private String command;
     private String value = "";
 
-    enum Target{
-        ROBO, SYSTEM
+    public RobocoRequest(String command) {
+        this(command, "");
     }
 
-    public RobocoRequest(Target target, String command) {
-        this(target, command, "");
-    }
-
-    public RobocoRequest(Target target, String command, String value) {
-        this.target = target;
+    public RobocoRequest(String command, String value) {
         this.command = command;
         this.value = value;
-    }
-
-    public Target getTarget() {
-        return target;
-    }
-
-    public void setTarget(Target target) {
-        this.target = target;
     }
 
     public String getCommand() {
